@@ -1,0 +1,2414 @@
+use food_delivery_db
+switched to db food_delivery_db
+db["delivery"].find()
+db.crea
+food_delivery_db.crea
+db.createCollection("customers")
+{ ok: 1 }
+db.customers.insertMany([
+{
+customer_id:1,
+name:"Saran",
+email:"saran@gmail.com",
+phone:"9876543210",
+city:"Bangalore"
+},
+{
+customer_id:2,
+name:"Priya",
+email:"priya@gmail.com",
+phone:"9876543211",
+city:"Hyderabad"
+},
+{
+  customer_id:3,
+name:"Rahul",
+email:"rahul@gmail.com",
+phone:"9876543212",
+city:"Chennai"
+},
+{
+customer_id:4,
+name:"Deepa",
+email:"deepa@gmail.com",
+phone:"9876543213",
+city:"Pune"
+},
+{
+customer_id:5,
+name:"Anjali",
+email:"anjali@gmail.com",
+phone:"9876543214",
+city:"Bangalore"
+}
+]);
+
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a34c3739890aad46beba02a'),
+    '1': ObjectId('6a34c3739890aad46beba02b'),
+    '2': ObjectId('6a34c3739890aad46beba02c'),
+    '3': ObjectId('6a34c3739890aad46beba02d'),
+    '4': ObjectId('6a34c3739890aad46beba02e')
+  }
+}
+db.createCollection("restaurents")
+{ ok: 1 }
+db.restaurants.insertMany([
+{
+restaurant_id:101,
+restaurant_name:"Pizza Hut",
+city:"Bangalore",
+rating:4.5
+},
+{
+restaurant_id:102,
+restaurant_name:"Dominos",
+city:"Hyderabad",
+rating:4.3
+},
+{
+restaurant_id:103,
+restaurant_name:"Burger King",
+city:"Chennai",
+rating:4.4
+},
+{
+restaurant_id:104,
+restaurant_name:"KFC",
+city:"Pune",
+rating:4.2
+}
+]);
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a34c3df9890aad46beba02f'),
+    '1': ObjectId('6a34c3df9890aad46beba030'),
+    '2': ObjectId('6a34c3df9890aad46beba031'),
+    '3': ObjectId('6a34c3df9890aad46beba032')
+  }
+}
+db.createCollection("menu")
+{ ok: 1 }
+db.menu.insertMany([
+{
+item_id:1,
+restaurant_id:101,
+item_name:"Veg Pizza",
+price:250
+},
+{
+item_id:2,
+restaurant_id:101,
+item_name:"Chicken Pizza",
+price:350
+},
+{
+item_id:3,
+restaurant_id:102,
+item_name:"Cheese Burst Pizza",
+price:300
+},
+{
+item_id:4,
+restaurant_id:103,
+item_name:"Veg Burger",
+price:180
+},
+{
+item_id:5,
+restaurant_id:104,
+item_name:"Chicken Bucket",
+price:550
+}
+]);
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a34c40e9890aad46beba033'),
+    '1': ObjectId('6a34c40e9890aad46beba034'),
+    '2': ObjectId('6a34c40e9890aad46beba035'),
+    '3': ObjectId('6a34c40e9890aad46beba036'),
+    '4': ObjectId('6a34c40e9890aad46beba037')
+  }
+}
+db.createCollection("orders")
+{ ok: 1 }
+db.orders.insertMany([
+{
+order_id:1001,
+customer_id:1,
+restaurant_id:101,
+items:[
+{
+item_name:"Veg Pizza",
+quantity:2,
+price:250
+}
+],
+total_amount:500,
+status:"Delivered"
+},
+{
+order_id:1002,
+customer_id:2,
+restaurant_id:102,
+items:[
+{
+item_name:"Cheese Burst Pizza",
+quantity:1,
+price:300
+}
+],
+total_amount:300,
+status:"Pending"
+},
+{
+order_id:1003,
+customer_id:3,
+restaurant_id:103,
+items:[
+{
+item_name:"Veg Burger",
+quantity:2,
+price:180
+}
+],
+total_amount:360,
+status:"Delivered"
+}
+]);
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a34c4529890aad46beba038'),
+    '1': ObjectId('6a34c4529890aad46beba039'),
+    '2': ObjectId('6a34c4529890aad46beba03a')
+  }
+}
+db.createCollection("payments")
+{ ok: 1 }
+db.payments.insertMany([
+{
+payment_id:501,
+order_id:1001,
+payment_method:"UPI",
+amount:500,
+status:"Success"
+},
+{
+payment_id:502,
+order_id:1002,
+payment_method:"Credit Card",
+amount:300,
+status:"Pending"
+},
+{
+payment_id:503,
+order_id:1003,
+payment_method:"Cash",
+amount:360,
+status:"Success"
+}
+]);
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a34c46d9890aad46beba03b'),
+    '1': ObjectId('6a34c46d9890aad46beba03c'),
+    '2': ObjectId('6a34c46d9890aad46beba03d')
+  }
+}
+db.createCollection("delivery_agents")
+{ ok: 1 }
+db.delivery_agents.insertMany([
+{
+agent_id:1,
+agent_name:"Kumar",
+city:"Bangalore",
+rating:4.8
+},
+{
+agent_id:2,
+agent_name:"Arjun",
+city:"Hyderabad",
+rating:4.6
+},
+{
+agent_id:3,
+agent_name:"Sneha",
+city:"Chennai",
+rating:4.9
+}
+]);
+
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a34c4969890aad46beba03e'),
+    '1': ObjectId('6a34c4969890aad46beba03f'),
+    '2': ObjectId('6a34c4969890aad46beba040')
+  }
+}
+db.createCollection("reviews")
+{ ok: 1 }
+db.reviews.insertMany([
+{
+review_id:1,
+customer_id:1,
+restaurant_id:101,
+rating:5,
+comment:"Excellent service"
+},
+{
+review_id:2,
+customer_id:2,
+restaurant_id:102,
+rating:4,
+comment:"Good taste"
+},
+{
+review_id:3,
+customer_id:3,
+restaurant_id:103,
+rating:5,
+comment:"Very tasty"
+}
+]);
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a34c4cc9890aad46beba041'),
+    '1': ObjectId('6a34c4cc9890aad46beba042'),
+    '2': ObjectId('6a34c4cc9890aad46beba043')
+  }
+}
+db.customers.find()
+{
+  _id: ObjectId('6a34c3739890aad46beba02a'),
+  customer_id: 1,
+  name: 'Saran',
+  email: 'saran@gmail.com',
+  phone: '9876543210',
+  city: 'Bangalore'
+}
+{
+  _id: ObjectId('6a34c3739890aad46beba02b'),
+  customer_id: 2,
+  name: 'Priya',
+  email: 'priya@gmail.com',
+  phone: '9876543211',
+  city: 'Hyderabad'
+}
+{
+  _id: ObjectId('6a34c3739890aad46beba02c'),
+  customer_id: 3,
+  name: 'Rahul',
+  email: 'rahul@gmail.com',
+  phone: '9876543212',
+  city: 'Chennai'
+}
+{
+  _id: ObjectId('6a34c3739890aad46beba02d'),
+  customer_id: 4,
+  name: 'Deepa',
+  email: 'deepa@gmail.com',
+  phone: '9876543213',
+  city: 'Pune'
+}
+{
+  _id: ObjectId('6a34c3739890aad46beba02e'),
+  customer_id: 5,
+  name: 'Anjali',
+  email: 'anjali@gmail.com',
+  phone: '9876543214',
+  city: 'Bangalore'
+}
+db.customers.find({city:"Banglore"})
+db.customers.find({city:"Bangalore"})
+{
+  _id: ObjectId('6a34c3739890aad46beba02a'),
+  customer_id: 1,
+  name: 'Saran',
+  email: 'saran@gmail.com',
+  phone: '9876543210',
+  city: 'Bangalore'
+}
+{
+  _id: ObjectId('6a34c3739890aad46beba02e'),
+  customer_id: 5,
+  name: 'Anjali',
+  email: 'anjali@gmail.com',
+  phone: '9876543214',
+  city: 'Bangalore'
+}
+db.customers.find({
+  city: { $ne: "Hyderabad" }
+})
+{
+  _id: ObjectId('6a34c3739890aad46beba02a'),
+  customer_id: 1,
+  name: 'Saran',
+  email: 'saran@gmail.com',
+  phone: '9876543210',
+  city: 'Bangalore'
+}
+{
+  _id: ObjectId('6a34c3739890aad46beba02c'),
+  customer_id: 3,
+  name: 'Rahul',
+  email: 'rahul@gmail.com',
+  phone: '9876543212',
+  city: 'Chennai'
+}
+{
+  _id: ObjectId('6a34c3739890aad46beba02d'),
+  customer_id: 4,
+  name: 'Deepa',
+  email: 'deepa@gmail.com',
+  phone: '9876543213',
+  city: 'Pune'
+}
+{
+  _id: ObjectId('6a34c3739890aad46beba02e'),
+  customer_id: 5,
+  name: 'Anjali',
+  email: 'anjali@gmail.com',
+  phone: '9876543214',
+  city: 'Bangalore'
+}
+db.customers.find({
+  name: { $regex: "^S" }
+})
+{
+  _id: ObjectId('6a34c3739890aad46beba02a'),
+  customer_id: 1,
+  name: 'Saran',
+  email: 'saran@gmail.com',
+  phone: '9876543210',
+  city: 'Bangalore'
+}
+db.customers.find({
+  name: { $regex: "a$" }
+})
+{
+  _id: ObjectId('6a34c3739890aad46beba02b'),
+  customer_id: 2,
+  name: 'Priya',
+  email: 'priya@gmail.com',
+  phone: '9876543211',
+  city: 'Hyderabad'
+}
+{
+  _id: ObjectId('6a34c3739890aad46beba02d'),
+  customer_id: 4,
+  name: 'Deepa',
+  email: 'deepa@gmail.com',
+  phone: '9876543213',
+  city: 'Pune'
+}
+db.customers.find({
+  name: { $regex: "ar" }
+})
+{
+  _id: ObjectId('6a34c3739890aad46beba02a'),
+  customer_id: 1,
+  name: 'Saran',
+  email: 'saran@gmail.com',
+  phone: '9876543210',
+  city: 'Bangalore'
+}
+db.customers.find({
+  city: { $in: ["Bangalore", "Chennai"] }
+})
+{
+  _id: ObjectId('6a34c3739890aad46beba02a'),
+  customer_id: 1,
+  name: 'Saran',
+  email: 'saran@gmail.com',
+  phone: '9876543210',
+  city: 'Bangalore'
+}
+{
+  _id: ObjectId('6a34c3739890aad46beba02c'),
+  customer_id: 3,
+  name: 'Rahul',
+  email: 'rahul@gmail.com',
+  phone: '9876543212',
+  city: 'Chennai'
+}
+{
+  _id: ObjectId('6a34c3739890aad46beba02e'),
+  customer_id: 5,
+  name: 'Anjali',
+  email: 'anjali@gmail.com',
+  phone: '9876543214',
+  city: 'Bangalore'
+}
+db.customers.find({
+  city: "Bangalore",
+  name: { $regex: "^A" }
+})
+{
+  _id: ObjectId('6a34c3739890aad46beba02e'),
+  customer_id: 5,
+  name: 'Anjali',
+  email: 'anjali@gmail.com',
+  phone: '9876543214',
+  city: 'Bangalore'
+}
+db.customers.find({
+  city: { $in: ["Bangalore", "Hyderabad", "Pune"] }
+})
+{
+  _id: ObjectId('6a34c3739890aad46beba02a'),
+  customer_id: 1,
+  name: 'Saran',
+  email: 'saran@gmail.com',
+  phone: '9876543210',
+  city: 'Bangalore'
+}
+{
+  _id: ObjectId('6a34c3739890aad46beba02b'),
+  customer_id: 2,
+  name: 'Priya',
+  email: 'priya@gmail.com',
+  phone: '9876543211',
+  city: 'Hyderabad'
+}
+{
+  _id: ObjectId('6a34c3739890aad46beba02d'),
+  customer_id: 4,
+  name: 'Deepa',
+  email: 'deepa@gmail.com',
+  phone: '9876543213',
+  city: 'Pune'
+}
+{
+  _id: ObjectId('6a34c3739890aad46beba02e'),
+  customer_id: 5,
+  name: 'Anjali',
+  email: 'anjali@gmail.com',
+  phone: '9876543214',
+  city: 'Bangalore'
+}
+db.customers.find().sort({ name: 1 })
+{
+  _id: ObjectId('6a34c3739890aad46beba02e'),
+  customer_id: 5,
+  name: 'Anjali',
+  email: 'anjali@gmail.com',
+  phone: '9876543214',
+  city: 'Bangalore'
+}
+{
+  _id: ObjectId('6a34c3739890aad46beba02d'),
+  customer_id: 4,
+  name: 'Deepa',
+  email: 'deepa@gmail.com',
+  phone: '9876543213',
+  city: 'Pune'
+}
+{
+  _id: ObjectId('6a34c3739890aad46beba02b'),
+  customer_id: 2,
+  name: 'Priya',
+  email: 'priya@gmail.com',
+  phone: '9876543211',
+  city: 'Hyderabad'
+}
+{
+  _id: ObjectId('6a34c3739890aad46beba02c'),
+  customer_id: 3,
+  name: 'Rahul',
+  email: 'rahul@gmail.com',
+  phone: '9876543212',
+  city: 'Chennai'
+}
+{
+  _id: ObjectId('6a34c3739890aad46beba02a'),
+  customer_id: 1,
+  name: 'Saran',
+  email: 'saran@gmail.com',
+  phone: '9876543210',
+  city: 'Bangalore'
+}
+db.customers.countDocuments()
+5
+db.customers.aggregate([
+  {
+    $group: {
+      _id: "$city",
+      totalCustomers: { $sum: 1 }
+    }
+  }
+])
+{
+  _id: 'Bangalore',
+  totalCustomers: 2
+}
+{
+  _id: 'Pune',
+  totalCustomers: 1
+}
+{
+  _id: 'Chennai',
+  totalCustomers: 1
+}
+{
+  _id: 'Hyderabad',
+  totalCustomers: 1
+}
+db.customers.aggregate([
+  {
+    $group: {
+      _id: "$city",
+      totalCustomers: { $sum: 1 }
+    }
+  },
+  {
+    $sort: { totalCustomers: -1 }
+  },
+  {
+    $limit: 1
+  }
+])
+{
+  _id: 'Bangalore',
+  totalCustomers: 2
+}
+db.customers.aggregate([
+  {
+    $group: {
+      _id: "$city",
+      totalCustomers: { $sum: 1 }
+    }
+  },
+  {
+    $match: {
+      totalCustomers: { $gt: 1 }
+    }
+  }
+])
+{
+  _id: 'Bangalore',
+  totalCustomers: 2
+}
+db.customers.aggregate([
+  {
+    $group: {
+      _id: "$city",
+      totalCustomers: { $sum: 1 }
+    }
+  },
+  {
+    $sort: { totalCustomers: -1 }
+  }
+])
+{
+  _id: 'Bangalore',
+  totalCustomers: 2
+}
+{
+  _id: 'Hyderabad',
+  totalCustomers: 1
+}
+{
+  _id: 'Pune',
+  totalCustomers: 1
+}
+{
+  _id: 'Chennai',
+  totalCustomers: 1
+}
+db.restaurants.find()
+{
+  _id: ObjectId('6a34c3df9890aad46beba02f'),
+  restaurant_id: 101,
+  restaurant_name: 'Pizza Hut',
+  city: 'Bangalore',
+  rating: 4.5
+}
+{
+  _id: ObjectId('6a34c3df9890aad46beba030'),
+  restaurant_id: 102,
+  restaurant_name: 'Dominos',
+  city: 'Hyderabad',
+  rating: 4.3
+}
+{
+  _id: ObjectId('6a34c3df9890aad46beba031'),
+  restaurant_id: 103,
+  restaurant_name: 'Burger King',
+  city: 'Chennai',
+  rating: 4.4
+}
+{
+  _id: ObjectId('6a34c3df9890aad46beba032'),
+  restaurant_id: 104,
+  restaurant_name: 'KFC',
+  city: 'Pune',
+  rating: 4.2
+}
+db.restaurants.find({
+  city: "Bangalore"
+})
+{
+  _id: ObjectId('6a34c3df9890aad46beba02f'),
+  restaurant_id: 101,
+  restaurant_name: 'Pizza Hut',
+  city: 'Bangalore',
+  rating: 4.5
+}
+db.restaurants.find({
+  rating: { $gt: 4.3 }
+})
+{
+  _id: ObjectId('6a34c3df9890aad46beba02f'),
+  restaurant_id: 101,
+  restaurant_name: 'Pizza Hut',
+  city: 'Bangalore',
+  rating: 4.5
+}
+{
+  _id: ObjectId('6a34c3df9890aad46beba031'),
+  restaurant_id: 103,
+  restaurant_name: 'Burger King',
+  city: 'Chennai',
+  rating: 4.4
+}
+db.restaurants.find({
+  rating: { $gte: 4.2, $lte: 4.5 }
+})
+{
+  _id: ObjectId('6a34c3df9890aad46beba02f'),
+  restaurant_id: 101,
+  restaurant_name: 'Pizza Hut',
+  city: 'Bangalore',
+  rating: 4.5
+}
+{
+  _id: ObjectId('6a34c3df9890aad46beba030'),
+  restaurant_id: 102,
+  restaurant_name: 'Dominos',
+  city: 'Hyderabad',
+  rating: 4.3
+}
+{
+  _id: ObjectId('6a34c3df9890aad46beba031'),
+  restaurant_id: 103,
+  restaurant_name: 'Burger King',
+  city: 'Chennai',
+  rating: 4.4
+}
+{
+  _id: ObjectId('6a34c3df9890aad46beba032'),
+  restaurant_id: 104,
+  restaurant_name: 'KFC',
+  city: 'Pune',
+  rating: 4.2
+}
+db.restaurants.find({
+  name: { $regex: "^P" }
+})
+db.restaurants.find({
+  name: { $regex: "King" }
+})
+db.restaurants.find({
+  city: { $in: ["Chennai", "Hyderabad"] }
+})
+{
+  _id: ObjectId('6a34c3df9890aad46beba030'),
+  restaurant_id: 102,
+  restaurant_name: 'Dominos',
+  city: 'Hyderabad',
+  rating: 4.3
+}
+{
+  _id: ObjectId('6a34c3df9890aad46beba031'),
+  restaurant_id: 103,
+  restaurant_name: 'Burger King',
+  city: 'Chennai',
+  rating: 4.4
+}
+db.restaurants.find({
+  city: { $ne: "Pune" }
+})
+{
+  _id: ObjectId('6a34c3df9890aad46beba02f'),
+  restaurant_id: 101,
+  restaurant_name: 'Pizza Hut',
+  city: 'Bangalore',
+  rating: 4.5
+}
+{
+  _id: ObjectId('6a34c3df9890aad46beba030'),
+  restaurant_id: 102,
+  restaurant_name: 'Dominos',
+  city: 'Hyderabad',
+  rating: 4.3
+}
+{
+  _id: ObjectId('6a34c3df9890aad46beba031'),
+  restaurant_id: 103,
+  restaurant_name: 'Burger King',
+  city: 'Chennai',
+  rating: 4.4
+}
+db.restaurants.find().sort({ rating: -1 })
+{
+  _id: ObjectId('6a34c3df9890aad46beba02f'),
+  restaurant_id: 101,
+  restaurant_name: 'Pizza Hut',
+  city: 'Bangalore',
+  rating: 4.5
+}
+{
+  _id: ObjectId('6a34c3df9890aad46beba031'),
+  restaurant_id: 103,
+  restaurant_name: 'Burger King',
+  city: 'Chennai',
+  rating: 4.4
+}
+{
+  _id: ObjectId('6a34c3df9890aad46beba030'),
+  restaurant_id: 102,
+  restaurant_name: 'Dominos',
+  city: 'Hyderabad',
+  rating: 4.3
+}
+{
+  _id: ObjectId('6a34c3df9890aad46beba032'),
+  restaurant_id: 104,
+  restaurant_name: 'KFC',
+  city: 'Pune',
+  rating: 4.2
+}
+db.restaurants.find().sort({ rating: -1 }).limit(3)
+{
+  _id: ObjectId('6a34c3df9890aad46beba02f'),
+  restaurant_id: 101,
+  restaurant_name: 'Pizza Hut',
+  city: 'Bangalore',
+  rating: 4.5
+}
+{
+  _id: ObjectId('6a34c3df9890aad46beba031'),
+  restaurant_id: 103,
+  restaurant_name: 'Burger King',
+  city: 'Chennai',
+  rating: 4.4
+}
+{
+  _id: ObjectId('6a34c3df9890aad46beba030'),
+  restaurant_id: 102,
+  restaurant_name: 'Dominos',
+  city: 'Hyderabad',
+  rating: 4.3
+}
+db.restaurants.aggregate([
+  {
+    $group: {
+      _id: null,
+      avgRating: { $avg: "$rating" }
+    }
+  }
+])
+{
+  _id: null,
+  avgRating: 4.35
+}
+db.restaurants.aggregate([
+  {
+    $group: {
+      _id: null,
+      maxRating: { $max: "$rating" }
+    }
+  }
+])
+{
+  _id: null,
+  maxRating: 4.5
+}
+db.restaurants.aggregate([
+  {
+    $group: {
+      _id: null,
+      minRating: { $min: "$rating" }
+    }
+  }
+])
+{
+  _id: null,
+  minRating: 4.2
+}
+db.restaurants.aggregate([
+  {
+    $group: {
+      _id: "$city",
+      totalRestaurants: { $sum: 1 }
+    }
+  }
+])
+{
+  _id: 'Hyderabad',
+  totalRestaurants: 1
+}
+{
+  _id: 'Pune',
+  totalRestaurants: 1
+}
+{
+  _id: 'Chennai',
+  totalRestaurants: 1
+}
+{
+  _id: 'Bangalore',
+  totalRestaurants: 1
+}
+db.restaurants.aggregate([
+  {
+    $group: {
+      _id: "$city",
+      totalRestaurants: { $sum: 1 }
+    }
+  },
+  {
+    $match: {
+      totalRestaurants: { $gt: 1 }
+    }
+  }
+])
+db.menu.find()
+{
+  _id: ObjectId('6a34c40e9890aad46beba033'),
+  item_id: 1,
+  restaurant_id: 101,
+  item_name: 'Veg Pizza',
+  price: 250
+}
+{
+  _id: ObjectId('6a34c40e9890aad46beba034'),
+  item_id: 2,
+  restaurant_id: 101,
+  item_name: 'Chicken Pizza',
+  price: 350
+}
+{
+  _id: ObjectId('6a34c40e9890aad46beba035'),
+  item_id: 3,
+  restaurant_id: 102,
+  item_name: 'Cheese Burst Pizza',
+  price: 300
+}
+{
+  _id: ObjectId('6a34c40e9890aad46beba036'),
+  item_id: 4,
+  restaurant_id: 103,
+  item_name: 'Veg Burger',
+  price: 180
+}
+{
+  _id: ObjectId('6a34c40e9890aad46beba037'),
+  item_id: 5,
+  restaurant_id: 104,
+  item_name: 'Chicken Bucket',
+  price: 550
+}
+db.menu.find({
+  price: { $gt: 250 }
+})
+{
+  _id: ObjectId('6a34c40e9890aad46beba034'),
+  item_id: 2,
+  restaurant_id: 101,
+  item_name: 'Chicken Pizza',
+  price: 350
+}
+{
+  _id: ObjectId('6a34c40e9890aad46beba035'),
+  item_id: 3,
+  restaurant_id: 102,
+  item_name: 'Cheese Burst Pizza',
+  price: 300
+}
+{
+  _id: ObjectId('6a34c40e9890aad46beba037'),
+  item_id: 5,
+  restaurant_id: 104,
+  item_name: 'Chicken Bucket',
+  price: 550
+}
+db.menu.find({
+  price: { $gte: 200, $lte: 400 }
+})
+{
+  _id: ObjectId('6a34c40e9890aad46beba033'),
+  item_id: 1,
+  restaurant_id: 101,
+  item_name: 'Veg Pizza',
+  price: 250
+}
+{
+  _id: ObjectId('6a34c40e9890aad46beba034'),
+  item_id: 2,
+  restaurant_id: 101,
+  item_name: 'Chicken Pizza',
+  price: 350
+}
+{
+  _id: ObjectId('6a34c40e9890aad46beba035'),
+  item_id: 3,
+  restaurant_id: 102,
+  item_name: 'Cheese Burst Pizza',
+  price: 300
+}
+db.menu.find({
+  restaurant_id: 101
+})
+{
+  _id: ObjectId('6a34c40e9890aad46beba033'),
+  item_id: 1,
+  restaurant_id: 101,
+  item_name: 'Veg Pizza',
+  price: 250
+}
+{
+  _id: ObjectId('6a34c40e9890aad46beba034'),
+  item_id: 2,
+  restaurant_id: 101,
+  item_name: 'Chicken Pizza',
+  price: 350
+}
+db.menu.find({
+  name: { $regex: "^C" }
+})
+db.menu.find({
+  name: { $regex: "Pizza" }
+})
+db.menu.find().sort({ price: 1 })
+{
+  _id: ObjectId('6a34c40e9890aad46beba036'),
+  item_id: 4,
+  restaurant_id: 103,
+  item_name: 'Veg Burger',
+  price: 180
+}
+{
+  _id: ObjectId('6a34c40e9890aad46beba033'),
+  item_id: 1,
+  restaurant_id: 101,
+  item_name: 'Veg Pizza',
+  price: 250
+}
+{
+  _id: ObjectId('6a34c40e9890aad46beba035'),
+  item_id: 3,
+  restaurant_id: 102,
+  item_name: 'Cheese Burst Pizza',
+  price: 300
+}
+{
+  _id: ObjectId('6a34c40e9890aad46beba034'),
+  item_id: 2,
+  restaurant_id: 101,
+  item_name: 'Chicken Pizza',
+  price: 350
+}
+{
+  _id: ObjectId('6a34c40e9890aad46beba037'),
+  item_id: 5,
+  restaurant_id: 104,
+  item_name: 'Chicken Bucket',
+  price: 550
+}
+db.menu.find().sort({ price: -1 }).limit(3)
+{
+  _id: ObjectId('6a34c40e9890aad46beba037'),
+  item_id: 5,
+  restaurant_id: 104,
+  item_name: 'Chicken Bucket',
+  price: 550
+}
+{
+  _id: ObjectId('6a34c40e9890aad46beba034'),
+  item_id: 2,
+  restaurant_id: 101,
+  item_name: 'Chicken Pizza',
+  price: 350
+}
+{
+  _id: ObjectId('6a34c40e9890aad46beba035'),
+  item_id: 3,
+  restaurant_id: 102,
+  item_name: 'Cheese Burst Pizza',
+  price: 300
+}
+db.menu.find({
+  price: { $lt: 300 }
+})
+{
+  _id: ObjectId('6a34c40e9890aad46beba033'),
+  item_id: 1,
+  restaurant_id: 101,
+  item_name: 'Veg Pizza',
+  price: 250
+}
+{
+  _id: ObjectId('6a34c40e9890aad46beba036'),
+  item_id: 4,
+  restaurant_id: 103,
+  item_name: 'Veg Burger',
+  price: 180
+}
+db.menu.find({
+  price: { $ne: 350 }
+})
+{
+  _id: ObjectId('6a34c40e9890aad46beba033'),
+  item_id: 1,
+  restaurant_id: 101,
+  item_name: 'Veg Pizza',
+  price: 250
+}
+{
+  _id: ObjectId('6a34c40e9890aad46beba035'),
+  item_id: 3,
+  restaurant_id: 102,
+  item_name: 'Cheese Burst Pizza',
+  price: 300
+}
+{
+  _id: ObjectId('6a34c40e9890aad46beba036'),
+  item_id: 4,
+  restaurant_id: 103,
+  item_name: 'Veg Burger',
+  price: 180
+}
+{
+  _id: ObjectId('6a34c40e9890aad46beba037'),
+  item_id: 5,
+  restaurant_id: 104,
+  item_name: 'Chicken Bucket',
+  price: 550
+}
+db.menu.aggregate([
+  {
+    $group: {
+      _id: null,
+      avgPrice: { $avg: "$price" }
+    }
+  }
+])
+{
+  _id: null,
+  avgPrice: 326
+}
+db.menu.aggregate([
+  {
+    $group: {
+      _id: null,
+      maxPrice: { $max: "$price" }
+    }
+  }
+])
+{
+  _id: null,
+  maxPrice: 550
+}
+db.menu.aggregate([
+  {
+    $group: {
+      _id: null,
+      minPrice: { $min: "$price" }
+    }
+  }
+])
+{
+  _id: null,
+  minPrice: 180
+}
+db.menu.aggregate([
+  {
+    $group: {
+      _id: null,
+      totalPrice: { $sum: "$price" }
+    }
+  }
+])
+{
+  _id: null,
+  totalPrice: 1630
+}
+db.menu.aggregate([
+  {
+    $group: {
+      _id: "$restaurant_id",
+      totalItems: { $sum: 1 }
+    }
+  }
+])
+{
+  _id: 103,
+  totalItems: 1
+}
+{
+  _id: 102,
+  totalItems: 1
+}
+{
+  _id: 104,
+  totalItems: 1
+}
+{
+  _id: 101,
+  totalItems: 2
+}
+db.orders.find()
+{
+  _id: ObjectId('6a34c4529890aad46beba038'),
+  order_id: 1001,
+  customer_id: 1,
+  restaurant_id: 101,
+  items: [
+    {
+      item_name: 'Veg Pizza',
+      quantity: 2,
+      price: 250
+    }
+  ],
+  total_amount: 500,
+  status: 'Delivered'
+}
+{
+  _id: ObjectId('6a34c4529890aad46beba039'),
+  order_id: 1002,
+  customer_id: 2,
+  restaurant_id: 102,
+  items: [
+    {
+      item_name: 'Cheese Burst Pizza',
+      quantity: 1,
+      price: 300
+    }
+  ],
+  total_amount: 300,
+  status: 'Pending'
+}
+{
+  _id: ObjectId('6a34c4529890aad46beba03a'),
+  order_id: 1003,
+  customer_id: 3,
+  restaurant_id: 103,
+  items: [
+    {
+      item_name: 'Veg Burger',
+      quantity: 2,
+      price: 180
+    }
+  ],
+  total_amount: 360,
+  status: 'Delivered'
+}
+db.orders.find({
+  status: "Delivered"
+})
+{
+  _id: ObjectId('6a34c4529890aad46beba038'),
+  order_id: 1001,
+  customer_id: 1,
+  restaurant_id: 101,
+  items: [
+    {
+      item_name: 'Veg Pizza',
+      quantity: 2,
+      price: 250
+    }
+  ],
+  total_amount: 500,
+  status: 'Delivered'
+}
+{
+  _id: ObjectId('6a34c4529890aad46beba03a'),
+  order_id: 1003,
+  customer_id: 3,
+  restaurant_id: 103,
+  items: [
+    {
+      item_name: 'Veg Burger',
+      quantity: 2,
+      price: 180
+    }
+  ],
+  total_amount: 360,
+  status: 'Delivered'
+}
+db.orders.find({
+  status: "Pending"
+})
+{
+  _id: ObjectId('6a34c4529890aad46beba039'),
+  order_id: 1002,
+  customer_id: 2,
+  restaurant_id: 102,
+  items: [
+    {
+      item_name: 'Cheese Burst Pizza',
+      quantity: 1,
+      price: 300
+    }
+  ],
+  total_amount: 300,
+  status: 'Pending'
+}
+db.orders.find({
+  amount: { $gt: 400 }
+})
+db.orders.find({
+  amount: { $gte: 300, $lte: 600 }
+})
+db.orders.find({
+  customer_id: 1
+})
+{
+  _id: ObjectId('6a34c4529890aad46beba038'),
+  order_id: 1001,
+  customer_id: 1,
+  restaurant_id: 101,
+  items: [
+    {
+      item_name: 'Veg Pizza',
+      quantity: 2,
+      price: 250
+    }
+  ],
+  total_amount: 500,
+  status: 'Delivered'
+}
+db.orders.find().sort({ amount: -1 })
+{
+  _id: ObjectId('6a34c4529890aad46beba038'),
+  order_id: 1001,
+  customer_id: 1,
+  restaurant_id: 101,
+  items: [
+    {
+      item_name: 'Veg Pizza',
+      quantity: 2,
+      price: 250
+    }
+  ],
+  total_amount: 500,
+  status: 'Delivered'
+}
+{
+  _id: ObjectId('6a34c4529890aad46beba039'),
+  order_id: 1002,
+  customer_id: 2,
+  restaurant_id: 102,
+  items: [
+    {
+      item_name: 'Cheese Burst Pizza',
+      quantity: 1,
+      price: 300
+    }
+  ],
+  total_amount: 300,
+  status: 'Pending'
+}
+{
+  _id: ObjectId('6a34c4529890aad46beba03a'),
+  order_id: 1003,
+  customer_id: 3,
+  restaurant_id: 103,
+  items: [
+    {
+      item_name: 'Veg Burger',
+      quantity: 2,
+      price: 180
+    }
+  ],
+  total_amount: 360,
+  status: 'Delivered'
+}
+db.orders.find().sort({ amount: -1 }).limit(3)
+{
+  _id: ObjectId('6a34c4529890aad46beba038'),
+  order_id: 1001,
+  customer_id: 1,
+  restaurant_id: 101,
+  items: [
+    {
+      item_name: 'Veg Pizza',
+      quantity: 2,
+      price: 250
+    }
+  ],
+  total_amount: 500,
+  status: 'Delivered'
+}
+{
+  _id: ObjectId('6a34c4529890aad46beba039'),
+  order_id: 1002,
+  customer_id: 2,
+  restaurant_id: 102,
+  items: [
+    {
+      item_name: 'Cheese Burst Pizza',
+      quantity: 1,
+      price: 300
+    }
+  ],
+  total_amount: 300,
+  status: 'Pending'
+}
+{
+  _id: ObjectId('6a34c4529890aad46beba03a'),
+  order_id: 1003,
+  customer_id: 3,
+  restaurant_id: 103,
+  items: [
+    {
+      item_name: 'Veg Burger',
+      quantity: 2,
+      price: 180
+    }
+  ],
+  total_amount: 360,
+  status: 'Delivered'
+}
+db.orders.find({
+  status: { $ne: "Delivered" }
+})
+{
+  _id: ObjectId('6a34c4529890aad46beba039'),
+  order_id: 1002,
+  customer_id: 2,
+  restaurant_id: 102,
+  items: [
+    {
+      item_name: 'Cheese Burst Pizza',
+      quantity: 1,
+      price: 300
+    }
+  ],
+  total_amount: 300,
+  status: 'Pending'
+}
+db.orders.find({
+  amount: { $gt: 300 },
+  status: "Delivered"
+})
+db.orders.aggregate([
+  {
+    $group: {
+      _id: null,
+      totalRevenue: { $sum: "$amount" }
+    }
+  }
+])
+{
+  _id: null,
+  totalRevenue: 0
+}
+db.orders.aggregate([
+  {
+    $group: {
+      _id: null,
+      avgAmount: { $avg: "$amount" }
+    }
+  }
+])
+{
+  _id: null,
+  avgAmount: null
+}
+db.orders.aggregate([
+  {
+    $group: {
+      _id: null,
+      maxAmount: { $max: "$amount" }
+    }
+  }
+])
+{
+  _id: null,
+  maxAmount: null
+}
+db.orders.aggregate([
+  {
+    $group: {
+      _id: null,
+      minAmount: { $min: "$amount" }
+    }
+  }
+])
+{
+  _id: null,
+  minAmount: null
+}
+db.orders.aggregate([
+  {
+    $group: {
+      _id: "$status",
+      totalOrders: { $sum: 1 }
+    }
+  }
+])
+{
+  _id: 'Delivered',
+  totalOrders: 2
+}
+{
+  _id: 'Pending',
+  totalOrders: 1
+}
+db.orders.aggregate([
+  {
+    $group: {
+      _id: "$status",
+      totalOrders: { $sum: 1 }
+    }
+  },
+  {
+    $match: {
+      totalOrders: { $gt: 1 }
+    }
+  }
+])
+{
+  _id: 'Delivered',
+  totalOrders: 2
+}
+db.orders.aggregate([
+  {
+    $group: {
+      _id: "$status",
+      totalOrders: { $sum: 1 }
+    }
+  },
+  {
+    $sort: { totalOrders: -1 }
+  }
+])
+{
+  _id: 'Delivered',
+  totalOrders: 2
+}
+{
+  _id: 'Pending',
+  totalOrders: 1
+}
+db.orders.aggregate([
+  {
+    $match: { status: "Delivered" }
+  },
+  {
+    $group: {
+      _id: null,
+      totalRevenue: { $sum: "$amount" }
+    }
+  }
+])
+{
+  _id: null,
+  totalRevenue: 0
+}
+db.orders.aggregate([
+  {
+    $match: { status: "Delivered" }
+  },
+  {
+    $group: {
+      _id: null,
+      avgAmount: { $avg: "$amount" }
+    }
+  }
+])
+{
+  _id: null,
+  avgAmount: null
+}
+db.orders.aggregate([
+  {
+    $group: {
+      _id: "$customer_id",
+      totalOrders: { $sum: 1 }
+    }
+  }
+])
+{
+  _id: 1,
+  totalOrders: 1
+}
+{
+  _id: 2,
+  totalOrders: 1
+}
+{
+  _id: 3,
+  totalOrders: 1
+}
+db.payments.find()
+{
+  _id: ObjectId('6a34c46d9890aad46beba03b'),
+  payment_id: 501,
+  order_id: 1001,
+  payment_method: 'UPI',
+  amount: 500,
+  status: 'Success'
+}
+{
+  _id: ObjectId('6a34c46d9890aad46beba03c'),
+  payment_id: 502,
+  order_id: 1002,
+  payment_method: 'Credit Card',
+  amount: 300,
+  status: 'Pending'
+}
+{
+  _id: ObjectId('6a34c46d9890aad46beba03d'),
+  payment_id: 503,
+  order_id: 1003,
+  payment_method: 'Cash',
+  amount: 360,
+  status: 'Success'
+}
+db.payments.find({
+  status: "Success"
+})
+{
+  _id: ObjectId('6a34c46d9890aad46beba03b'),
+  payment_id: 501,
+  order_id: 1001,
+  payment_method: 'UPI',
+  amount: 500,
+  status: 'Success'
+}
+{
+  _id: ObjectId('6a34c46d9890aad46beba03d'),
+  payment_id: 503,
+  order_id: 1003,
+  payment_method: 'Cash',
+  amount: 360,
+  status: 'Success'
+}
+db.payments.find({
+  status: "Pending"
+})
+{
+  _id: ObjectId('6a34c46d9890aad46beba03c'),
+  payment_id: 502,
+  order_id: 1002,
+  payment_method: 'Credit Card',
+  amount: 300,
+  status: 'Pending'
+}
+db.payments.find({
+  method: "UPI"
+})
+db.payments.find({
+  amount: { $gt: 300 }
+})
+{
+  _id: ObjectId('6a34c46d9890aad46beba03b'),
+  payment_id: 501,
+  order_id: 1001,
+  payment_method: 'UPI',
+  amount: 500,
+  status: 'Success'
+}
+{
+  _id: ObjectId('6a34c46d9890aad46beba03d'),
+  payment_id: 503,
+  order_id: 1003,
+  payment_method: 'Cash',
+  amount: 360,
+  status: 'Success'
+}
+db.payments.find().sort({ amount: -1 }).limit(3)
+{
+  _id: ObjectId('6a34c46d9890aad46beba03b'),
+  payment_id: 501,
+  order_id: 1001,
+  payment_method: 'UPI',
+  amount: 500,
+  status: 'Success'
+}
+{
+  _id: ObjectId('6a34c46d9890aad46beba03d'),
+  payment_id: 503,
+  order_id: 1003,
+  payment_method: 'Cash',
+  amount: 360,
+  status: 'Success'
+}
+{
+  _id: ObjectId('6a34c46d9890aad46beba03c'),
+  payment_id: 502,
+  order_id: 1002,
+  payment_method: 'Credit Card',
+  amount: 300,
+  status: 'Pending'
+}
+db.payments.find({
+  status: { $ne: "Success" }
+})
+{
+  _id: ObjectId('6a34c46d9890aad46beba03c'),
+  payment_id: 502,
+  order_id: 1002,
+  payment_method: 'Credit Card',
+  amount: 300,
+  status: 'Pending'
+}
+db.payments.find({
+  method: { $in: ["Cash", "UPI"] }
+})
+db.payments.find({
+  amount: { $gte: 300, $lte: 500 }
+})
+{
+  _id: ObjectId('6a34c46d9890aad46beba03b'),
+  payment_id: 501,
+  order_id: 1001,
+  payment_method: 'UPI',
+  amount: 500,
+  status: 'Success'
+}
+{
+  _id: ObjectId('6a34c46d9890aad46beba03c'),
+  payment_id: 502,
+  order_id: 1002,
+  payment_method: 'Credit Card',
+  amount: 300,
+  status: 'Pending'
+}
+{
+  _id: ObjectId('6a34c46d9890aad46beba03d'),
+  payment_id: 503,
+  order_id: 1003,
+  payment_method: 'Cash',
+  amount: 360,
+  status: 'Success'
+}
+db.payments.aggregate([
+  {
+    $group: {
+      _id: null,
+      totalAmount: { $sum: "$amount" }
+    }
+  }
+])
+{
+  _id: null,
+  totalAmount: 1160
+}
+db.payments.aggregate([
+  {
+    $group: {
+      _id: null,
+      avgAmount: { $avg: "$amount" }
+    }
+  }
+])
+{
+  _id: null,
+  avgAmount: 386.6666666666667
+}
+db.payments.aggregate([
+  {
+    $group: {
+      _id: null,
+      maxAmount: { $max: "$amount" }
+    }
+  }
+])
+{
+  _id: null,
+  maxAmount: 500
+}
+db.payments.aggregate([
+  {
+    $group: {
+      _id: null,
+      minAmount: { $min: "$amount" }
+    }
+  }
+])
+{
+  _id: null,
+  minAmount: 300
+}
+db.payments.aggregate([
+  {
+    $group: {
+      _id: "$method",
+      totalPayments: { $sum: 1 }
+    }
+  }
+])
+{
+  _id: null,
+  totalPayments: 3
+}
+db.payments.aggregate([
+  {
+    $group: {
+      _id: "$status",
+      totalPayments: { $sum: 1 }
+    }
+  }
+])
+{
+  _id: 'Success',
+  totalPayments: 2
+}
+{
+  _id: 'Pending',
+  totalPayments: 1
+}
+db.payments.aggregate([
+  {
+    $group: {
+      _id: "$method",
+      totalTransactions: { $sum: 1 }
+    }
+  },
+  {
+    $match: {
+      totalTransactions: { $gt: 1 }
+    }
+  }
+])
+{
+  _id: null,
+  totalTransactions: 3
+}
+db.payments.aggregate([
+  {
+    $match: { method: "UPI" }
+  },
+  {
+    $group: {
+      _id: null,
+      totalAmount: { $sum: "$amount" }
+    }
+  }
+])
+db.payments.aggregate([
+  {
+    $match: { method: "Credit Card" }
+  },
+  {
+    $group: {
+      _id: null,
+      avgAmount: { $avg: "$amount" }
+    }
+  }
+])
+db.payments.aggregate([
+  {
+    $group: {
+      _id: "$method",
+      totalAmount: { $sum: "$amount" }
+    }
+  },
+  {
+    $sort: { totalAmount: -1 }
+  }
+])
+{
+  _id: null,
+  totalAmount: 1160
+}
+db.delivery_agents.find()
+{
+  _id: ObjectId('6a34c4969890aad46beba03e'),
+  agent_id: 1,
+  agent_name: 'Kumar',
+  city: 'Bangalore',
+  rating: 4.8
+}
+{
+  _id: ObjectId('6a34c4969890aad46beba03f'),
+  agent_id: 2,
+  agent_name: 'Arjun',
+  city: 'Hyderabad',
+  rating: 4.6
+}
+{
+  _id: ObjectId('6a34c4969890aad46beba040'),
+  agent_id: 3,
+  agent_name: 'Sneha',
+  city: 'Chennai',
+  rating: 4.9
+}
+db.delivery_agents.find({
+  city: "Bangalore"
+})
+{
+  _id: ObjectId('6a34c4969890aad46beba03e'),
+  agent_id: 1,
+  agent_name: 'Kumar',
+  city: 'Bangalore',
+  rating: 4.8
+}
+db.delivery_agents.find({
+  rating: { $gt: 4.7 }
+})
+{
+  _id: ObjectId('6a34c4969890aad46beba03e'),
+  agent_id: 1,
+  agent_name: 'Kumar',
+  city: 'Bangalore',
+  rating: 4.8
+}
+{
+  _id: ObjectId('6a34c4969890aad46beba040'),
+  agent_id: 3,
+  agent_name: 'Sneha',
+  city: 'Chennai',
+  rating: 4.9
+}
+db.delivery_agents.find({
+  name: { $regex: "^A" }
+})
+db.delivery_agents.find().sort({ rating: 1 })
+{
+  _id: ObjectId('6a34c4969890aad46beba03f'),
+  agent_id: 2,
+  agent_name: 'Arjun',
+  city: 'Hyderabad',
+  rating: 4.6
+}
+{
+  _id: ObjectId('6a34c4969890aad46beba03e'),
+  agent_id: 1,
+  agent_name: 'Kumar',
+  city: 'Bangalore',
+  rating: 4.8
+}
+{
+  _id: ObjectId('6a34c4969890aad46beba040'),
+  agent_id: 3,
+  agent_name: 'Sneha',
+  city: 'Chennai',
+  rating: 4.9
+}
+db.delivery_agents.aggregate([
+  {
+    $group: {
+      _id: null,
+      avgRating: { $avg: "$rating" }
+    }
+  }
+])
+{
+  _id: null,
+  avgRating: 4.766666666666667
+}
+db.delivery_agents.aggregate([
+  {
+    $group: {
+      _id: null,
+      maxRating: { $max: "$rating" }
+    }
+  }
+])
+{
+  _id: null,
+  maxRating: 4.9
+}
+db.delivery_agents.aggregate([
+  {
+    $group: {
+      _id: null,
+      minRating: { $min: "$rating" }
+    }
+  }
+])
+{
+  _id: null,
+  minRating: 4.6
+}
+db.delivery_agents.aggregate([
+  {
+    $group: {
+      _id: "$city",
+      totalAgents: { $sum: 1 }
+    }
+  }
+])
+{
+  _id: 'Bangalore',
+  totalAgents: 1
+}
+{
+  _id: 'Hyderabad',
+  totalAgents: 1
+}
+{
+  _id: 'Chennai',
+  totalAgents: 1
+}
+db.delivery_agents.aggregate([
+  {
+    $group: {
+      _id: "$city",
+      totalAgents: { $sum: 1 }
+    }
+  },
+  {
+    $match: {
+      totalAgents: { $gt: 1 }
+    }
+  }
+])
+db.reviews.find()
+{
+  _id: ObjectId('6a34c4cc9890aad46beba041'),
+  review_id: 1,
+  customer_id: 1,
+  restaurant_id: 101,
+  rating: 5,
+  comment: 'Excellent service'
+}
+{
+  _id: ObjectId('6a34c4cc9890aad46beba042'),
+  review_id: 2,
+  customer_id: 2,
+  restaurant_id: 102,
+  rating: 4,
+  comment: 'Good taste'
+}
+{
+  _id: ObjectId('6a34c4cc9890aad46beba043'),
+  review_id: 3,
+  customer_id: 3,
+  restaurant_id: 103,
+  rating: 5,
+  comment: 'Very tasty'
+}
+db.reviews.find({ rating: 5 })
+{
+  _id: ObjectId('6a34c4cc9890aad46beba041'),
+  review_id: 1,
+  customer_id: 1,
+  restaurant_id: 101,
+  rating: 5,
+  comment: 'Excellent service'
+}
+{
+  _id: ObjectId('6a34c4cc9890aad46beba043'),
+  review_id: 3,
+  customer_id: 3,
+  restaurant_id: 103,
+  rating: 5,
+  comment: 'Very tasty'
+}
+db.reviews.find({ rating: { $gt: 4 } })
+{
+  _id: ObjectId('6a34c4cc9890aad46beba041'),
+  review_id: 1,
+  customer_id: 1,
+  restaurant_id: 101,
+  rating: 5,
+  comment: 'Excellent service'
+}
+{
+  _id: ObjectId('6a34c4cc9890aad46beba043'),
+  review_id: 3,
+  customer_id: 3,
+  restaurant_id: 103,
+  rating: 5,
+  comment: 'Very tasty'
+}
+db.reviews.find({ customer_id: 1 })
+{
+  _id: ObjectId('6a34c4cc9890aad46beba041'),
+  review_id: 1,
+  customer_id: 1,
+  restaurant_id: 101,
+  rating: 5,
+  comment: 'Excellent service'
+}
+db.reviews.find().sort({ rating: 1 })   // ascending
+{
+  _id: ObjectId('6a34c4cc9890aad46beba042'),
+  review_id: 2,
+  customer_id: 2,
+  restaurant_id: 102,
+  rating: 4,
+  comment: 'Good taste'
+}
+{
+  _id: ObjectId('6a34c4cc9890aad46beba041'),
+  review_id: 1,
+  customer_id: 1,
+  restaurant_id: 101,
+  rating: 5,
+  comment: 'Excellent service'
+}
+{
+  _id: ObjectId('6a34c4cc9890aad46beba043'),
+  review_id: 3,
+  customer_id: 3,
+  restaurant_id: 103,
+  rating: 5,
+  comment: 'Very tasty'
+}
+db.reviews.aggregate([
+  {
+    $group: {
+      _id: null,
+      avgRating: { $avg: "$rating" }
+    }
+  }
+])
+{
+  _id: null,
+  avgRating: 4.666666666666667
+}
+db.reviews.aggregate([
+  {
+    $group: {
+      _id: null,
+      maxRating: { $max: "$rating" }
+    }
+  }
+])
+{
+  _id: null,
+  maxRating: 5
+}
+db.reviews.aggregate([
+  {
+    $group: {
+      _id: null,
+      minRating: { $min: "$rating" }
+    }
+  }
+])
+{
+  _id: null,
+  minRating: 4
+}
+db.reviews.aggregate([
+  {
+    $group: {
+      _id: "$restaurant_id",
+      totalReviews: { $sum: 1 }
+    }
+  }
+])
+{
+  _id: 101,
+  totalReviews: 1
+}
+{
+  _id: 103,
+  totalReviews: 1
+}
+{
+  _id: 102,
+  totalReviews: 1
+}
+db.reviews.aggregate([
+  {
+    $group: {
+      _id: "$restaurant_id",
+      totalReviews: { $sum: 1 }
+    }
+  },
+  {
+    $match: {
+      totalReviews: { $gt: 1 }
+    }
+  }
+])
+db.reviews.aggregate([
+  {
+    $group: {
+      _id: "$restaurant_id",
+      avgRating: { $avg: "$rating" }
+    }
+  }
+])
+{
+  _id: 102,
+  avgRating: 4
+}
+{
+  _id: 103,
+  avgRating: 5
+}
+{
+  _id: 101,
+  avgRating: 5
+}
+db.reviews.aggregate([
+  {
+    $group: {
+      _id: "$restaurant_id",
+      avgRating: { $avg: "$rating" }
+    }
+  },
+  {
+    $sort: { avgRating: -1 }
+  }
+])
+{
+  _id: 101,
+  avgRating: 5
+}
+{
+  _id: 103,
+  avgRating: 5
+}
+{
+  _id: 102,
+  avgRating: 4
+}
+db.reviews.countDocuments({ rating: 5 })
+2
+db.reviews.aggregate([
+  {
+    $group: {
+      _id: "$rating",
+      count: { $sum: 1 }
+    }
+  }
+])
+{
+  _id: 4,
+  count: 1
+}
+{
+  _id: 5,
+  count: 2
+}
+db.reviews.aggregate([
+  {
+    $group: {
+      _id: "$rating",
+      count: { $sum: 1 }
+    }
+  },
+  {
+    $match: {
+      count: { $gt: 1 }
+    }
+  }
+])
+{
+  _id: 5,
+  count: 2
+}
+db.orders.aggregate([
+  {
+    $group: {
+      _id: "$restaurant_id",
+      totalRevenue: { $sum: "$amount" }
+    }
+  },
+  {
+    $sort: { totalRevenue: -1 }
+  },
+  {
+    $limit: 1
+  }
+])
+{
+  _id: 101,
+  totalRevenue: 0
+}
+db.orders.aggregate([
+  {
+    $group: {
+      _id: "$customer_id",
+      orderCount: { $sum: 1 }
+    }
+  },
+  {
+    $sort: { orderCount: -1 }
+  },
+  {
+    $limit: 1
+  }
+])
+{
+  _id: 2,
+  orderCount: 1
+}
+db.orders.aggregate([
+  {
+    $group: {
+      _id: "$payment_method",
+      count: { $sum: 1 }
+    }
+  },
+  {
+    $sort: { count: -1 }
+  },
+  {
+    $limit: 1
+  }
+])
+{
+  _id: null,
+  count: 3
+}
+db.customers.aggregate([
+  {
+    $group: {
+      _id: "$city",
+      totalCustomers: { $sum: 1 }
+    }
+  },
+  {
+    $sort: { totalCustomers: -1 }
+  },
+  {
+    $limit: 1
+  }
+])
+{
+  _id: 'Bangalore',
+  totalCustomers: 2
+}
+db.restaurants.aggregate([
+  {
+    $group: {
+      _id: "$city",
+      totalRestaurants: { $sum: 1 }
+    }
+  },
+  {
+    $sort: { totalRestaurants: -1 }
+  },
+  {
+    $limit: 1
+  }
+])
+{
+  _id: 'Hyderabad',
+  totalRestaurants: 1
+}
+db.reviews.aggregate([
+  {
+    $group: {
+      _id: "$restaurant_id",
+      avgRating: { $avg: "$rating" }
+    }
+  },
+  {
+    $sort: { avgRating: -1 }
+  },
+  {
+    $limit: 3
+  }
+])
+{
+  _id: 101,
+  avgRating: 5
+}
+{
+  _id: 103,
+  avgRating: 5
+}
+{
+  _id: 102,
+  avgRating: 4
+}
+db.orders.aggregate([
+  {
+    $group: {
+      _id: "$customer_id",
+      orderCount: { $sum: 1 }
+    }
+  },
+  {
+    $sort: { orderCount: -1 }
+  },
+  {
+    $limit: 5
+  }
+])
+{
+  _id: 2,
+  orderCount: 1
+}
+{
+  _id: 1,
+  orderCount: 1
+}
+{
+  _id: 3,
+  orderCount: 1
+}
+db.orders.aggregate([
+  {
+    $group: {
+      _id: null,
+      totalOrders: { $sum: 1 },
+      deliveredOrders: {
+        $sum: {
+          $cond: [{ $eq: ["$status", "Delivered"] }, 1, 0]
+        }
+      }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      percentageDelivered: {
+        $multiply: [
+          { $divide: ["$deliveredOrders", "$totalOrders"] },
+          100
+        ]
+      }
+    }
+  }
+])
+{
+  percentageDelivered: 66.66666666666666
+}
+db.orders.aggregate([
+  {
+    $lookup: {
+      from: "customers",
+      localField: "customer_id",
+      foreignField: "customer_id",
+      as: "customerInfo"
+    }
+  },
+  {
+    $unwind: "$customerInfo"
+  },
+  {
+    $group: {
+      _id: "$customerInfo.city",
+      avgOrderAmount: { $avg: "$amount" }
+    }
+  }
+])
+{
+  _id: 'Hyderabad',
+  avgOrderAmount: null
+}
+{
+  _id: 'Bangalore',
+  avgOrderAmount: null
+}
+{
+  _id: 'Chennai',
+  avgOrderAmount: null
+}
+Atlas atlas-et55tf-shard-0 [primary] food_delivery_db
+Selection deleted
+
+
+S
